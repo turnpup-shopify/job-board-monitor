@@ -149,11 +149,20 @@ const FAMILY_POINTS: Record<RoleFamily, number> = {
 const SENIORITY_POINTS: Record<Seniority, number> = { exec: 25, vp: 25, director: 20, senior_manager: 15 };
 const LOCATION_POINTS: Record<LocationBucket, number> = { la_oc: 15, remote: 10, multiple: 5 };
 
+// Evergreen openings that hire at every level, so the title carries no seniority.
+// Shopify posts its PM hiring as a single "Product Management" listing. Scored as director level.
+const GENERAL_OPENINGS: [RegExp, RoleFamily][] = [[/^\s*product management\s*$/i, "commerce_product"]];
+
 export function matchJob(j: MatchInput): MatchResult {
   const loc = locationBucket(j.location, j.remote);
   if (!loc) return { matched: false, reason: "location" };
   const ex = excludedReason(j.title);
   if (ex) return { matched: false, reason: ex };
+  const general = GENERAL_OPENINGS.find(([re]) => re.test(j.title));
+  if (general) {
+    const score = (TIER_POINTS[j.fitTier] ?? 10) + FAMILY_POINTS[general[1]] + SENIORITY_POINTS.director + LOCATION_POINTS[loc];
+    return { matched: true, roleFamily: general[1], seniority: "director", locationBucket: loc, score: Math.min(100, score) };
+  }
   const seniority = seniorityOf(j.title, j.category);
   if (!seniority) return { matched: false, reason: "seniority" };
   const roleFamily = roleFamilyOf(j.title, j.department);

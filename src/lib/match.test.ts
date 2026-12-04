@@ -72,6 +72,10 @@ describe("matchJob score", () => {
     const m = matchJob({ ...base, fitTier: "C", title: "Director, Business Development", location: "Remote", remote: true });
     expect(m).toMatchObject({ matched: true, score: 10 + 20 + 20 + 10 });
   });
+  it("keeps a general Product Management opening", () => {
+    const m = matchJob({ ...base, title: "Product Management", location: "Remote - Americas", remote: true });
+    expect(m).toMatchObject({ matched: true, roleFamily: "commerce_product", seniority: "director" });
+  });
   it("explains why a role was dropped", () => {
     expect(matchJob({ ...base, title: "VP, Ecommerce", location: "Chicago, IL" })).toEqual({ matched: false, reason: "location" });
     expect(matchJob({ ...base, title: "Ecommerce Manager", location: "Irvine, CA" })).toEqual({ matched: false, reason: "seniority" });
