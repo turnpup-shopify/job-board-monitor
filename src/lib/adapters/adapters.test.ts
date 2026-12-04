@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { greenhouse } from "./greenhouse";
 import { lever } from "./lever";
 import { shopify } from "./shopify";
-import { workday, parsePostedOn, parseWorkdayKey } from "./workday";
+import { workday, workdaySearch, parsePostedOn, parseWorkdayKey } from "./workday";
 import { isSuspect } from "../run";
 
 function jsonResponse(body: unknown, status = 200) {
@@ -33,6 +33,13 @@ describe("lever", () => {
 });
 
 describe("workday", () => {
+  it("skips postings with no title", async () => {
+    const f = vi.fn(async () =>
+      jsonResponse({ total: 2, jobPostings: [{ bulletFields: ["R-1"] }, { title: "Director, Digital", externalPath: "/job/a", bulletFields: ["R-2"] }] }),
+    );
+    const jobs = await workdaySearch("nordstrom|wd501|nordstrom_careers", "chief", f as unknown as typeof fetch);
+    expect(jobs.map((j) => j.title)).toEqual(["Director, Digital"]);
+  });
   it("parses keys and posted dates", () => {
     expect(parseWorkdayKey("nike|wd1|nke").base).toBe("https://nike.wd1.myworkdayjobs.com");
     const now = new Date("2026-12-03T12:00:00Z");

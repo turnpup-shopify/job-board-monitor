@@ -1,8 +1,8 @@
 import { Adapter, FetchFn, getJson, looksRemote, NormalizedJob, stripHtml } from "./types";
 
 type WdPosting = {
-  title: string;
-  externalPath: string;
+  title?: string;
+  externalPath?: string;
   locationsText?: string;
   postedOn?: string;
   bulletFields?: string[];
@@ -43,7 +43,7 @@ export function parsePostedOn(text: string | undefined, now = new Date()): Date 
   return null;
 }
 
-export function normalizeWorkday(base: string, site: string, p: WdPosting): NormalizedJob {
+export function normalizeWorkday(base: string, site: string, p: Required<Pick<WdPosting, "title" | "externalPath">> & WdPosting): NormalizedJob {
   const id = p.bulletFields?.find((b) => /^[A-Z]{1,4}[-_]?\d|^\d{4,}/.test(b)) || p.externalPath;
   return {
     externalId: id,
@@ -69,7 +69,8 @@ export async function workdaySearch(key: string, searchText: string, fetchFn?: F
       fetchFn,
     );
     const postings = data.jobPostings || [];
-    out.push(...postings.map((p) => normalizeWorkday(base, site, p)));
+    // Workday sometimes returns a stub with only bulletFields (no title or link). Skip those.
+    for (const p of postings) if (p.title && p.externalPath) out.push(normalizeWorkday(base, site, { ...p, title: p.title, externalPath: p.externalPath }));
     if (postings.length < PAGE || (page + 1) * PAGE >= (data.total || 0)) break;
     await new Promise((r) => setTimeout(r, 400));
   }
