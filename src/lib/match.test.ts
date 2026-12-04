@@ -54,6 +54,7 @@ describe("role families", () => {
     ["Director, Product Management, Checkout", "commerce_product"],
     ["Head of Agentic Commerce Partnerships", "ai_commerce"],
     ["Industry Head, Retail", "industry_sales"],
+    ["Head of Mid Market Sales", "industry_sales"],
     ["Director, Strategic Partnerships", "partnerships"],
     ["Director, Product Marketing, Merchants", "product_marketing"],
     ["VP of Buying", "merchandising"],

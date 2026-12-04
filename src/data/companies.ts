@@ -6,7 +6,7 @@ export type SeedCompany = {
   fitTier: "A" | "B" | "C";
   area: "LA" | "OC" | "Remote" | "Pacific NW" | "Bay Area" | "Other";
   category: string;
-  adapterType: "greenhouse" | "lever" | "smartrecruiters" | "workday" | "manual";
+  adapterType: "greenhouse" | "lever" | "smartrecruiters" | "workday" | "shopify" | "manual";
   adapterKey?: string;
   careersUrl: string;
 };
@@ -41,6 +41,9 @@ export const SEED_COMPANIES: SeedCompany[] = [
   { name: "Hot Topic", fitTier: "C", area: "LA", category: "Retail", ...lever("hottopic"), careersUrl: "https://jobs.lever.co/hottopic" },
   { name: "Experian", fitTier: "B", area: "OC", category: "Fintech", ...sr("experian"), careersUrl: "https://jobs.experian.com" },
 
+  // Custom career sites
+  { name: "Shopify", fitTier: "A", area: "Remote", category: "Ecommerce platform", adapterType: "shopify", adapterKey: "careers", careersUrl: "https://www.shopify.com/careers" },
+
   // Workday
   { name: "Living Spaces", fitTier: "A", area: "LA", category: "Furniture retail", ...wd("livingspaces", "wd5", "ls"), careersUrl: "https://livingspaces.wd5.myworkdayjobs.com/ls" },
   { name: "Nike", fitTier: "A", area: "Pacific NW", category: "Footwear", ...wd("nike", "wd1", "nke"), careersUrl: "https://careers.nike.com" },
@@ -52,7 +55,6 @@ export const SEED_COMPANIES: SeedCompany[] = [
   { name: "Coca-Cola", fitTier: "C", area: "Other", category: "Beverage", ...wd("coke", "wd1", "coca-cola-careers"), careersUrl: "https://careers.coca-colacompany.com" },
 
   // Manual for now (custom sites, other ATS, unknown)
-  { name: "Shopify", fitTier: "A", area: "Remote", category: "Ecommerce platform", ...manual, careersUrl: "https://www.shopify.com/careers" },
   { name: "Google", fitTier: "A", area: "LA", category: "Big tech", ...manual, careersUrl: "https://www.google.com/about/careers/applications/jobs/results" },
   { name: "Amazon", fitTier: "A", area: "OC", category: "Big tech", ...manual, careersUrl: "https://www.amazon.jobs/en/search" },
   { name: "TikTok", fitTier: "A", area: "LA", category: "Big tech", ...manual, careersUrl: "https://lifeattiktok.com/search" },

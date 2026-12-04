@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { greenhouse } from "./greenhouse";
 import { lever } from "./lever";
+import { shopify } from "./shopify";
 import { workday, parsePostedOn, parseWorkdayKey } from "./workday";
 import { isSuspect } from "../run";
 
@@ -86,5 +87,25 @@ describe("health", () => {
     expect(isSuspect(0, 3)).toBe(false);
     expect(isSuspect(0, null)).toBe(false);
     expect(isSuspect(12, 40)).toBe(false);
+  });
+});
+
+describe("shopify", () => {
+  it("decodes the careers turbo-stream", async () => {
+    const payload = JSON.stringify([
+      { _1: 2 }, "($locale)/careers", { _3: 4 }, "data", { _5: 6 }, "roles", [7],
+      { _8: 9, _10: 11, _12: 13, _14: 15 }, "id", "abc", "title", " Director, Product ", "locations", [16], "href", "/careers/director_abc",
+      "Remote - Americas",
+    ]);
+    const f = vi.fn(async () => new Response(payload + "\n", { status: 200 }));
+    const [j] = await shopify("careers", f as unknown as typeof fetch);
+    expect(j).toMatchObject({
+      externalId: "abc",
+      title: "Director, Product",
+      location: "Remote - Americas",
+      remote: true,
+      url: "https://www.shopify.com/careers/director_abc",
+      postedAt: null,
+    });
   });
 });

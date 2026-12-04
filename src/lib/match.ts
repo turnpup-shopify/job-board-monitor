@@ -64,7 +64,7 @@ const LA_OC_PLACES = [
   "la, ca", "socal", "southern california",
 ];
 
-const NON_US = /\b(canada|toronto|vancouver|london|uk|united kingdom|ireland|dublin|germany|berlin|france|paris|india|bangalore|bengaluru|singapore|japan|tokyo|australia|sydney|mexico|brazil|netherlands|amsterdam|spain|poland|philippines|emea|apac|latam)\b/i;
+const NON_US = /\b(canada|toronto|vancouver|london|uk|united kingdom|ireland|dublin|germany|berlin|france|paris|india|bangalore|bengaluru|singapore|japan|tokyo|australia|sydney|mexico|brazil|netherlands|amsterdam|spain|poland|philippines|hong kong|luxembourg|anz|emea|apac|latam)\b/i;
 
 export function locationBucket(location: string | null | undefined, remote: boolean): LocationBucket | null {
   const raw = location || "";
@@ -119,7 +119,7 @@ const FAMILY_RULES: [RoleFamily, RegExp][] = [
   ["ai_commerce", /\b(agentic|ai shopping|conversational commerce|(ai|agent)\w*\s+(commerce|shopping))\b/i],
   ["commerce_product", /\bproduct\b.*\b(commerce|checkout|shopping|merchant|marketplace|payments?|cart|catalog|storefront)\b|\b(commerce|checkout|shopping|merchant|marketplace|payments?|storefront)\b.*\bproduct\b/i],
   ["dtc_ecommerce", /\b(e-?commerce|digital commerce|dtc|d2c|direct[- ]to[- ]consumer|omni-?channel|online store|digital experience|site experience|conversion|digital (sales|retail|channel|business)|amazon|marketplaces?|retail media|head of growth|growth (marketing|lead|director|officer)|(vp|vice president|director),? (of )?growth|paid acquisition|performance marketing|retention|lifecycle|crm)\b/i],
-  ["industry_sales", /\b(industry (head|lead|director|manager)|vertical lead|client partner|category lead|(retail|cpg|consumer goods|commerce)\b.*\b(sales|partner|lead|vertical)|director of sales|sales director|head of sales|(vp|vice president),? (of )?sales)\b/i],
+  ["industry_sales", /\b(industry (head|lead|director|manager)|vertical lead|client partner|category lead|(retail|cpg|consumer goods|commerce)\b.*\b(sales|partner|lead|vertical)|director of sales|sales director|head of ([\w-]+ ){0,3}sales|(vp|vice president),? (of )?sales)\b/i],
   ["partnerships", /\b(partnerships?|business development|ecosystem|alliances?)\b/i],
   ["merchant_success", /\b(merchant success|enterprise accounts?|strategic accounts?|account management|customer success)\b/i],
   ["product_marketing", /\b(product marketing|go[- ]to[- ]market|gtm)\b/i],
